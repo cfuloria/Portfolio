@@ -1,0 +1,430 @@
+<title>Chaitanya Phuloria</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Portfolio of Chaitanya Phuloria, a senior product manager. One long page with a results summary, three case studies (a hospital radiology integration, a driver loyalty program, and CRM and workflow automation), prototypes, and contact details. Left-aligned layout in deep blue and cool grey with light and dark themes. Also known as a product manager portfolio or case study site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one left-aligned column. Each case study has a label rail (company, field) beside the argument. A deep blue band, echoing the blue section banners of a resume, carries the results ledger. */
+:root {
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --fg: #11151C;
+  --muted: #566070;
+  --line: #DCE1E9;
+  --rule: #B9C2CF;
+  --accent: #1B3F8B;
+  --warn: #B4531A;
+  --band: #12306B;
+  --band-fg: #F2F5FB;
+  --band-muted: #B9C6E0;
+  --band-line: #2F4D88;
+  --band-accent: #AFC8FF;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E131B;
+    --surface: #151C27;
+    --fg: #E8ECF2;
+    --muted: #9AA6B8;
+    --line: #243040;
+    --rule: #3A485D;
+    --accent: #8FB1FF;
+    --warn: #F0A06A;
+    --band: #16233A;
+    --band-fg: #EAEFF8;
+    --band-muted: #A3B2CC;
+    --band-line: #2A3C5A;
+    --band-accent: #AFC8FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E131B;
+  --surface: #151C27;
+  --fg: #E8ECF2;
+  --muted: #9AA6B8;
+  --line: #243040;
+  --rule: #3A485D;
+  --accent: #8FB1FF;
+  --warn: #F0A06A;
+  --band: #16233A;
+  --band-fg: #EAEFF8;
+  --band-muted: #A3B2CC;
+  --band-line: #2A3C5A;
+  --band-accent: #AFC8FF;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--font-body); -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.label { font: 500 0.75rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); }
+.hero h1 { margin-top: 0.75rem; font: 800 clamp(2.75rem, 9vw, 6rem)/0.95 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
+.lede { max-width: 40rem; margin-top: 1.5rem; font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.55; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
+.email { display: inline-flex; align-items: center; gap: 0.6rem; font: 500 0.9rem var(--font-mono); }
+.copy { font: 500 0.75rem var(--font-mono); padding: 0.3rem 0.6rem; border: 1px solid var(--rule); background: var(--surface); color: var(--fg); border-radius: 3px; cursor: pointer; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 2rem; font: 500 0.875rem var(--font-mono); }
+.jump a { color: var(--muted); }
+
+/* Results ledger */
+.band { background: var(--band); color: var(--band-fg); padding-block: 2.5rem; }
+.band .label { color: var(--band-muted); }
+.ledger { margin-top: 1rem; }
+.ledger li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; padding-block: 1rem; border-top: 1px solid var(--band-line); }
+.fig { font: 500 clamp(1.6rem, 4vw, 2.25rem)/1.1 var(--font-mono); color: var(--band-accent); font-variant-numeric: tabular-nums; }
+.src { font: 400 0.8125rem var(--font-mono); color: var(--band-muted); }
+@media (min-width: 760px) {
+  .ledger li { grid-template-columns: 13rem minmax(0, 1fr) 14rem; align-items: baseline; gap: 1.5rem; }
+  .src { text-align: right; }
+}
+
+/* Case studies */
+.case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 3rem; padding-block: 3rem; border-top: 1px solid var(--line); }
+.case.first { border-top: 0; }
+@media (min-width: 800px) { .case { grid-template-columns: 12rem minmax(0, 1fr); } }
+.rail .label { color: var(--fg); }
+.rail .field { margin-top: 0.25rem; font-size: 0.875rem; color: var(--muted); }
+.case h2 { max-width: 28ch; font: 700 clamp(1.6rem, 3.6vw, 2.4rem)/1.1 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+.case h2 + p { margin-top: 1.25rem; }
+.prose p { max-width: 65ch; }
+.prose p + p { margin-top: 0.9rem; }
+.sub { margin-top: 2rem; margin-bottom: 0.5rem; }
+.note { max-width: 65ch; margin-top: 1rem; font-size: 0.9375rem; color: var(--muted); }
+.note b { color: var(--fg); font-weight: 600; }
+
+.figure { margin-top: 1.5rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+.scroll { overflow-x: auto; }
+.diagram { display: block; width: 100%; min-width: 620px; height: auto; }
+.figure figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); max-width: 70ch; }
+.node rect { fill: var(--bg); stroke: var(--rule); stroke-width: 1.25; }
+.node.warn rect { stroke: var(--warn); }
+.t { font: 600 13px var(--font-body); fill: var(--fg); }
+.s { font: 400 11px var(--font-body); fill: var(--muted); }
+.lbl { font: 500 11px var(--font-mono); fill: var(--muted); }
+.lbl-accent { font: 500 11px var(--font-mono); fill: var(--accent); }
+.lbl-warn { font: 500 11px var(--font-mono); fill: var(--warn); }
+.ln-muted { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.ln-accent { stroke: var(--accent); stroke-width: 3; fill: none; }
+.ln-warn { stroke: var(--warn); stroke-width: 1.75; stroke-dasharray: 5 4; fill: none; }
+.mk-accent { fill: var(--accent); }
+.mk-muted { fill: var(--muted); }
+.mk-warn { fill: var(--warn); }
+.x-bg { fill: var(--surface); stroke: var(--warn); stroke-width: 1.5; }
+.x-mark { stroke: var(--warn); stroke-width: 2; fill: none; stroke-linecap: round; }
+
+.blockers { margin-top: 1rem; }
+.blocker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.blocker:last-child { border-bottom: 1px solid var(--line); }
+.bk-name { font: 700 1.15rem/1.2 var(--font-display); }
+.problem { color: var(--muted); }
+.tag { display: block; margin-bottom: 0.25rem; font: 500 0.7rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.fix .tag { color: var(--accent); }
+@media (min-width: 900px) { .blocker { grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; } }
+
+.figs { display: grid; gap: 1rem; margin-top: 0.5rem; }
+.figs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; }
+.figs .fig { min-width: 4.5rem; color: var(--accent); }
+.figs p { max-width: 42ch; }
+
+.entry { padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.entry:first-of-type { margin-top: 1.25rem; }
+.entry h3 { font: 700 1.15rem/1.25 var(--font-display); }
+.entry p { max-width: 65ch; margin-top: 0.35rem; }
+.stack { margin-top: 0.75rem; font: 400 0.8125rem var(--font-mono); color: var(--muted); }
+.builds { margin-top: 1rem; }
+.builds li { padding-block: 0.9rem; border-top: 1px solid var(--line); }
+.builds b { font-weight: 600; }
+
+.foot-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+.site-end { padding-block: 0 3rem; }
+</style>
+
+<header class="wrap hero">
+  <p class="label">Product manager</p>
+  <h1>Chaitanya Phuloria</h1>
+  <p class="lede">Senior product manager with five years in startups across healthtech and mobility. I work on operations-heavy products, where the problem usually sits across several systems and several companies. B.Tech, IIT Delhi.</p>
+  <div class="contact">
+    <span class="email"><span id="email-top">chai4974@gmail.com</span><button class="copy" type="button" data-target="email-top">Copy</button></span>
+    <a href="https://linkedin.com/in/chaitanya-phuloria/">linkedin.com/in/chaitanya-phuloria</a>
+  </div>
+  <nav class="jump" aria-label="Sections">
+    <a href="#results">Results</a>
+    <a href="#radiology">Radiology integration</a>
+    <a href="#loyalty">Driver loyalty</a>
+    <a href="#crm">CRM and workflow</a>
+    <a href="#builds">Prototypes</a>
+  </nav>
+</header>
+
+<section class="band" id="results" aria-labelledby="results-h">
+  <div class="wrap">
+    <h2 id="results-h" class="label">Selected results</h2>
+    <ul class="ledger">
+      <li><span class="fig">12%</span><span>Driver partner retention gain within three months of launching a loyalty program</span><span class="src">Carrum Mobility Solutions</span></li>
+      <li><span class="fig">8% → 33%</span><span>Gross margin on the radiology vertical</span><span class="src">5C Network</span></li>
+      <li><span class="fig">80%</span><span>Care team manual workload removed</span><span class="src">Elda Health</span></li>
+      <li><span class="fig">300%</span><span>Sales team efficiency gain in five months</span><span class="src">Elda Health</span></li>
+      <li><span class="fig">2% → 15%</span><span>Teleconsultation conversion</span><span class="src">Redseer, for NirogStreet</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="radiology" aria-labelledby="radiology-h">
+  <div class="wrap">
+    <div class="case first">
+      <div class="rail">
+        <p class="label">5C Network</p>
+        <p class="field">B2B SaaS, teleradiology</p>
+      </div>
+      <div class="prose">
+        <h2 id="radiology-h">Taking on 400 extra scans a day for one hospital</h2>
+        <p>5C Network gets CT, MRI and X-ray scans read by remote radiologists, faster and cheaper than any other private option in India. Radiologists are scarce. Bangalore has about 40 for roughly 500 hospitals.</p>
+        <p>A hospital doing more than 1,000 CT and MRI scans a day was short of in-house radiologists. We committed to about 400 cases a day to start. That was over 20% of our cross-section volume and about 15% of our revenue, from one integration.</p>
+        <p class="note"><b>RIS</b> is the hospital software that records each scan order and its patient details. <b>PACS</b> is the archive where scans and reports are stored.</p>
+
+        <figure class="figure">
+          <div class="scroll">
+            <svg class="diagram" viewBox="0 0 620 240" role="img" aria-labelledby="diag-title">
+              <title id="diag-title">The hospital registers scans in its RIS, which connects both ways to our platform. A competing PACS vendor will not integrate with us directly, but already works with the RIS.</title>
+              <defs>
+                <marker id="ah-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="mk-accent" d="M0 0L10 5L0 10z"/></marker>
+                <marker id="ah-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="mk-muted" d="M0 0L10 5L0 10z"/></marker>
+                <marker id="ah-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="mk-warn" d="M0 0L10 5L0 10z"/></marker>
+              </defs>
+
+              <text class="lbl-accent" x="311" y="12" text-anchor="middle">two-way integration</text>
+
+              <g class="node"><rect x="0" y="20" width="128" height="60" rx="3"/><text class="t" x="64" y="46" text-anchor="middle">Hospital</text><text class="s" x="64" y="64" text-anchor="middle">scan registration</text></g>
+              <g class="node"><rect x="164" y="20" width="128" height="60" rx="3"/><text class="t" x="228" y="46" text-anchor="middle">Hospital's RIS</text><text class="s" x="228" y="64" text-anchor="middle">orders and history</text></g>
+              <g class="node"><rect x="328" y="20" width="128" height="60" rx="3"/><text class="t" x="392" y="46" text-anchor="middle">5C platform</text><text class="s" x="392" y="64" text-anchor="middle">case routing</text></g>
+              <g class="node"><rect x="492" y="20" width="128" height="60" rx="3"/><text class="t" x="556" y="46" text-anchor="middle">Radiologists</text><text class="s" x="556" y="64" text-anchor="middle">remote network</text></g>
+              <g class="node warn"><rect x="164" y="170" width="128" height="60" rx="3"/><text class="t" x="228" y="196" text-anchor="middle">Competing PACS</text><text class="s" x="228" y="214" text-anchor="middle">hospital's archive</text></g>
+
+              <line class="ln-muted" x1="130" y1="50" x2="162" y2="50" marker-end="url(#ah-muted)"/>
+              <line class="ln-accent" x1="296" y1="50" x2="326" y2="50" marker-start="url(#ah-accent)" marker-end="url(#ah-accent)"/>
+              <line class="ln-muted" x1="458" y1="50" x2="490" y2="50" marker-end="url(#ah-muted)"/>
+
+              <line class="ln-muted" x1="228" y1="82" x2="228" y2="168" marker-start="url(#ah-muted)" marker-end="url(#ah-muted)"/>
+              <text class="lbl" x="218" y="128" text-anchor="end">already integrated</text>
+
+              <path class="ln-warn" d="M392 82V200H294" marker-end="url(#ah-warn)"/>
+              <circle class="x-bg" cx="392" cy="141" r="10"/>
+              <path class="x-mark" d="M387.5 136.5L396.5 145.5M396.5 136.5L387.5 145.5"/>
+              <text class="lbl-warn" x="410" y="137">Competitor has never</text>
+              <text class="lbl-warn" x="410" y="153">integrated with us</text>
+            </svg>
+          </div>
+          <figcaption>The blue line is the integration we got built. The dashed line is the route that was never going to open, so we went around it through the RIS.</figcaption>
+        </figure>
+
+        <h3 class="label sub">Three blockers</h3>
+        <div class="blockers">
+          <div class="blocker">
+            <h3 class="bk-name">Volume</h3>
+            <p class="problem"><span class="tag">Problem</span>400 more cases a day is a large jump in load. Every cross-section case also needs the patient's medical history, and the hospital was not recording it digitally.</p>
+            <p class="fix"><span class="tag">What we did</span>Added one step at the counter where each scan is registered, so history is captured as part of an entry that already happens. We hired less experienced radiologists for simpler cases and redesigned case assignment so complex cases go to senior radiologists first.</p>
+          </div>
+          <div class="blocker">
+            <h3 class="bk-name">Data entry</h3>
+            <p class="problem"><span class="tag">Problem</span>Other clients fill a form per case, about 3 minutes each. At 400 cases that is over 20 hours of typing a day. The hospital's RIS also uses a different set of codes for the 500+ scan types, and one case can span several.</p>
+            <p class="fix"><span class="tag">What we did</span>Pulled case data from the hospital's RIS instead of asking for forms. The RIS vendor had to agree to build an integration and be paid for access, so we made the case to the hospital and the vendor together. We mapped the most common scan types first, about 75% of volume, which was enough for the hospital to commit to the agreed number of cases with no extra work for them.</p>
+          </div>
+          <div class="blocker">
+            <h3 class="bk-name">Report delivery</h3>
+            <p class="problem"><span class="tag">Problem</span>Hospitals want every report back in their own archive. This hospital's PACS belongs to a competitor that has never agreed to integrate with us.</p>
+            <p class="fix"><span class="tag">What we did</span>Their RIS vendor already worked with that PACS. Once we integrated with the RIS, getting reports back to the hospital became straightforward, and the hospital started keeping its digital report directory in the RIS.</p>
+          </div>
+        </div>
+
+        <h3 class="label sub">Result</h3>
+        <p>The two-way integration worked. It was the first client third-party integration in the company's history to do so. Cases now arrive with patient data already attached, so the hospital sends them without filling in a form for each one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="loyalty" aria-labelledby="loyalty-h">
+  <div class="wrap">
+    <div class="case">
+      <div class="rail">
+        <p class="label">Carrum Mobility Solutions</p>
+        <p class="field">Driver partner programs</p>
+      </div>
+      <div class="prose">
+        <h2 id="loyalty-h">A driver loyalty program built from cohort data</h2>
+        <p>Driver churn is an industry-wide problem, and most platforms throw discounts at it. I started with the data instead.</p>
+
+        <h3 class="label sub">The signal</h3>
+        <p>User research and cohort analysis showed one clear pattern. The top 20% of earners on the platform stayed 4x longer. The question became how to move more drivers into that bracket and let them feel the difference.</p>
+
+        <h3 class="label sub">The program</h3>
+        <p>I designed and launched Carrum's first driver loyalty program. It rewards behaviours the business genuinely valued: trip volume, settlement discipline, consistent performance and vehicle upkeep. Rewards and recognition came from what drivers told us in research. The tiers are deliberately simple, so a driver can see where they stand and chase the next one without friction.</p>
+
+        <h3 class="label sub">Result</h3>
+        <ul class="figs">
+          <li><span class="fig">12%</span><p>Driver partner retention gain within three months of launch.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="crm" aria-labelledby="crm-h">
+  <div class="wrap">
+    <div class="case">
+      <div class="rail">
+        <p class="label">Elda Health</p>
+        <p class="field">Digital health</p>
+      </div>
+      <div class="prose">
+        <h2 id="crm-h">Replacing spreadsheets with a CRM and an automated consultation flow</h2>
+        <p>The care team was doing work that was never theirs. They scheduled consultations across patient and doctor calendars by hand, wrote prescriptions in each doctor's preferred format, shared reports, and tracked sales conversions and commissions in spreadsheets and Google Docs.</p>
+
+        <h3 class="label sub">What I did</h3>
+        <p>I replaced Freshsales with a CRM fitted to how the team sold, with full visibility into pipeline, commissions and conversions and no manual ledger. In parallel I systemised the online consultation flow end to end: automated scheduling, prescription generation and report sharing, for both the patient and the doctor.</p>
+
+        <h3 class="label sub">Result</h3>
+        <ul class="figs">
+          <li><span class="fig">80%</span><p>Less manual workload for the care team, so they could focus on patient outcomes.</p></li>
+          <li><span class="fig">300%</span><p>Sales team efficiency gain in five months.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="more-h">
+  <div class="wrap">
+    <div class="case">
+      <div class="rail">
+        <p class="label">Also</p>
+        <p class="field">Two more results</p>
+      </div>
+      <div>
+        <h2 id="more-h">Margins and conversion</h2>
+        <div class="entry">
+          <h3>Radiology gross margin, 5C Network</h3>
+          <p>I owned commercial and margin strategy around the case-routing engine. Gross margin on the radiology vertical rose from about 8% to 33%, mostly through routing optimisation and cost restructuring, and that extended the company's runway by about a year.</p>
+        </div>
+        <div class="entry">
+          <h3>Teleconsultation, Redseer for NirogStreet</h3>
+          <p>I digitised the teleconsultation flow for an online medicine seller. Conversion rose from 2% to 15%, and repeat transactions from 0% to about 6%.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="builds" aria-labelledby="builds-h">
+  <div class="wrap">
+    <div class="case">
+      <div class="rail">
+        <p class="label">Prototypes</p>
+        <p class="field">Built in my own time</p>
+      </div>
+      <div>
+        <h2 id="builds-h">Things I have built</h2>
+        <p class="note">These are prototypes, not shipped products.</p>
+        <ul class="builds">
+          <li><b>PRD generator.</b> Generates product requirement docs with the Claude API.</li>
+          <li><b>Consultation summarizer.</b> Summarises consultations.</li>
+          <li><b>Quit smoking app.</b> An app concept for people quitting smoking.</li>
+        </ul>
+        <p class="stack">Next.js, Tailwind, Vercel, Supabase, Claude API</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach" aria-labelledby="approach-h">
+  <div class="wrap">
+    <div class="case">
+      <div class="rail">
+        <p class="label">Approach</p>
+        <p class="field">Seen in the cases above</p>
+      </div>
+      <div>
+        <h2 id="approach-h">How I work</h2>
+        <div class="entry">
+          <h3>Start from the data</h3>
+          <p>At Carrum, cohort analysis showed the top 20% of earners stayed 4x longer. The loyalty program was designed around that signal, not around discounts.</p>
+        </div>
+        <div class="entry">
+          <h3>Cut scope to hit the date</h3>
+          <p>At 5C, mapping all 500+ scan types was out of reach for the timeline. We mapped the most common ones, about 75% of volume, and kept the hospital's commitment on track.</p>
+        </div>
+        <div class="entry">
+          <h3>Test it myself</h3>
+          <p>I QA every product before release and sit with the tech team until each function and screen works as specified. I have no professional coding experience. I took computer science courses at IIT Delhi and build working prototypes on my own.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="site-end" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="case">
+      <div class="rail">
+        <p class="label">Contact</p>
+        <p class="field">B.Tech, IIT Delhi</p>
+      </div>
+      <div>
+        <h2 id="contact-h">Get in touch</h2>
+        <p class="note">Certifications in Product Management (Amazon), Agile and Design Thinking (University of Virginia) and Prompt Engineering.</p>
+        <div class="foot-contact">
+          <span class="email"><span id="email-foot">chai4974@gmail.com</span><button class="copy" type="button" data-target="email-foot">Copy</button></span>
+          <a href="https://linkedin.com/in/chaitanya-phuloria/">linkedin.com/in/chaitanya-phuloria</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.copy');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      if (!target) return;
+      var text = target.textContent.trim();
+      function flash(msg) {
+        btn.textContent = msg;
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+      }
+      function selectText() {
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(target);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          flash('Selected');
+        } catch (e) { /* nothing more to try */ }
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () { flash('Copied'); }, selectText);
+      } catch (e) {
+        selectText();
+      }
+    });
+  });
+})();
+</script>
